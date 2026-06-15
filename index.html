@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TechStore — Acessórios & Periféricos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    Tech<span>Store</span>
+  </div>
+  <div class="header-right">
+    <span class="header-badge">Acessórios e Periféricos</span>
+    <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
+      🛒 Carrinho
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Catálogo Digital 2026</div>
+    <h1>Acessórios para<br><em>Smartphone, Notebook e PC</em></h1>
+    <p>Periféricos de alta performance · Compatibilidade garantida · Peça pelo WhatsApp</p>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories-wrap" id="categoriesWrap"></div>
+
+<!-- MAIN -->
+<main>
+  <div class="section-header">
+    <div class="section-title" id="sectionTitle">Todos os Produtos</div>
+    <div class="section-count" id="sectionCount"></div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</main>
+
+<!-- OVERLAY + CART DRAWER -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>🛒 Seu Carrinho</h2>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="subtotal">
+      <span>Subtotal</span>
+      <strong id="drawerTotal">R$ 0,00</strong>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="openCheckout()" disabled>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 22C6.486 22 2 17.514 2 12S6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+      Finalizar via WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-top">
+      <div>
+        <h2>Finalizar Pedido</h2>
+        <p class="modal-sub">Informe seus dados para enviar o pedido</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="form-group">
+      <label>Nome completo *</label>
+      <input type="text" id="custName" placeholder="Ex: João Silva" />
+    </div>
+    <div class="form-group">
+      <label>WhatsApp *</label>
+      <input type="tel" id="custPhone" placeholder="(81) 9 0000-0000" />
+    </div>
+    <div class="form-group">
+      <label>Tipo de entrega *</label>
+      <select id="deliveryType" onchange="toggleAddress(); buildOrderSummary();">
+        <option value="delivery">📦 Entrega (delivery)</option>
+        <option value="pickup">🏪 Retirada na loja</option>
+      </select>
+    </div>
+
+    <div id="addressFields">
+      <div class="form-group">
+        <label>Endereço completo *</label>
+        <input type="text" id="custAddress" placeholder="Rua, número, bairro" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Cidade</label>
+          <input type="text" id="custCity" placeholder="Recife" />
+        </div>
+        <div class="form-group">
+          <label>Complemento</label>
+          <input type="text" id="custComp" placeholder="Apto, bloco..." />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Forma de pagamento *</label>
+      <select id="custPayment">
+        <option value="Pix">💠 Pix</option>
+        <option value="Dinheiro">💵 Dinheiro</option>
+        <option value="Cartão de crédito">💳 Cartão de crédito</option>
+        <option value="Cartão de débito">💳 Cartão de débito</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Observações (opcional)</label>
+      <textarea id="custObs" placeholder="Ex: cor preferida, modelo específico do celular..."></textarea>
+    </div>
+
+    <div class="order-summary" id="orderSummary"></div>
+
+    <button class="send-btn" onclick="sendWhatsApp()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 22C6.486 22 2 17.514 2 12S6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+      Enviar pedido no WhatsApp
+    </button>
+    <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:12px;">
+      Você será redirecionado para o WhatsApp da loja
+    </p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
